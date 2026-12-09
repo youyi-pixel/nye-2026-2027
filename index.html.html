@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> ✨2026 → 2027 跨年邀請函 ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      /* 上層是深色半透明遮罩（讓字更清楚），下層是背景照片 */
+      background:
+        linear-gradient(rgba(15, 14, 28, 0.68), rgba(15, 14, 28, 0.78)),
+        url("image/01.jpg") center / cover no-repeat fixed;
+      color: #f3f4f6;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: #000000;
+      border: 1px solid rgba(236, 201, 121, 0.22);
+      padding: 22px 28px;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* 頁面切換與淡入動畫 */
+    .page {
+      display: none;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(236, 201, 121, 0.14);
+      border: 1px solid rgba(236, 201, 121, 0.35);
+      color: #ecc979;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.6px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      color: #ecc979;
+      line-height: 1.2;
+    }
+
+    /* 第一頁：前情提要文字 */
+    .story-text {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #d1d5db;
+      margin-bottom: 28px;
+    }
+
+    .story-text p {
+      margin: 0 0 12px;
+    }
+
+    /* 第二頁：正式邀請宣言 */
+    .invite-headline {
+      margin: 4px 0 14px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ecc979;
+      line-height: 1.35;
+    }
+
+    .invite-sub {
+      margin: 0 0 20px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #d1d5db;
+    }
+
+    .invite-highlight {
+      margin: 0 0 30px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(236, 201, 121, 0.1);
+      border-left: 4px solid #ecc979;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fce39c;
+      line-height: 1.6;
+    }
+
+    /* 第三頁：活動資訊卡片排版 */
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* 地點 + 當天流程 左右並排框 */
+    .info-row-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .info-item {
+      background: #222136;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 11px 14px;
+      min-width: 0;
+    }
+
+    .info-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ecc979;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      color: #f3f4f6;
+      line-height: 1.5;
+    }
+
+    .info-value ul {
+      margin: 2px 0 0;
+      padding-left: 16px;
+    }
+
+    .info-value li {
+      margin-bottom: 2px;
+    }
+
+    .info-item.warning {
+      background: rgba(236, 201, 121, 0.08);
+      border: 1px solid rgba(236, 201, 121, 0.35);
+    }
+
+    /* 第四頁：RSVP 表單與單選卡片樣式 */
+    .rsvp-sub {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #d1d5db;
+      line-height: 1.35;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ecc979;
+      margin-bottom: 5px;
+    }
+
+    .form-label span.req {
+      color: #f472b6;
+      margin-left: 2px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: #25243b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f3f4f6;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: #ecc979;
+    }
+
+    .form-textarea {
+      min-height: 40px;
+      padding: 8px 13px;
+      resize: vertical;
+      line-height: 1.35;
+    }
+
+    .rsvp-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rsvp-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: #222136;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f3f4f6;
+      transition: all 0.2s ease;
+    }
+
+    .rsvp-option:hover {
+      border-color: rgba(236, 201, 121, 0.55);
+    }
+
+    .rsvp-option.selected {
+      border-color: #ecc979;
+      background: rgba(236, 201, 121, 0.1);
+    }
+
+    .radio-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #9ca3af;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rsvp-option.selected .radio-circle {
+      border-color: #ecc979;
+      background: transparent;
+    }
+
+    .rsvp-option.selected .radio-circle::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ecc979;
+    }
+
+    .absent-reason-box {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .absent-reason-box.show {
+      display: block;
+    }
+
+    .absent-reason-box .form-label {
+      color: #f472b6;
+      margin-bottom: 4px;
+    }
+
+    /* 2027 VIP 通行證與缺席登記存根 */
+    .vip-pass {
+      display: block;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(236, 201, 121, 0.14), rgba(34, 33, 54, 0.95));
+      border: 1.5px solid rgba(236, 201, 121, 0.55);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .vip-pass.show {
+      display: block;
+    }
+
+    .vip-pass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(236, 201, 121, 0.4);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .vip-pass-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ecc979;
+    }
+
+    .vip-pass-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ecc979;
+      color: #181728;
+    }
+
+    .vip-pass-row {
+      font-size: 14px;
+      color: #e5e7eb;
+      margin-bottom: 8px;
+      line-height: 1.55;
+    }
+
+    .vip-pass-row strong {
+      color: #ecc979;
+    }
+
+    .vip-pass-tip {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #ecc979;
+      text-align: center;
+    }
+
+    /* 底部按鈕列 */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      flex: 1;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: #ecc979;
+      color: #181728;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-back {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #25243b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d1d5db;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: #2f2e4a;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- ========== 第一頁：前情提要 ========== -->
+    <section class="page active" id="page1">
+      <span class="tag">INVITATION • 2026 → 2027</span>
+      <h1>在 2026 倒數之前，<br />有一份秘密計畫要交給你 ✨</h1>
+
+      <div class="story-text">
+        <p>這一年眨眼就要過完了，不管今年是忙到翻掉、還是發生了一堆荒謬又好笑的事，最後一天總該好好收尾。</p>
+        <p>為了避免當天大家站在路邊吹風問「等一下要幹嘛」，我決定先把跨年企劃交到你手上——</p>
+        <p>準備好決定今年最後一晚怎麼過了嗎？</p>
+      </div>
+
+      <button class="btn-primary" type="button" onclick="goToPage('page2')">繼續 →</button>
+    </section>
+
+    <!-- ========== 第二頁：正式邀請宣言 ========== -->
+    <section class="page" id="page2">
+      <div><span class="tag">SPECIAL INVITATION</span></div>
+
+      <h2 class="invite-headline">跨年怎麼能少了你？</h2>
+
+      <p class="invite-sub">不用想了，你的最佳選項就在這裡！</p>
+
+      <div class="invite-highlight">
+        2026 的最後一夜，正式邀請你一起倒數。✨
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" type="button" onclick="goToPage('page1')">← 上一頁</button>
+        <button class="btn-primary" type="button" onclick="goToPage('page3')">正式進入主題 →</button>
+      </div>
+    </section>
+
+    <!-- ========== 第三頁：活動資訊 ========== -->
+    <section class="page" id="page3">
+      <div><span class="tag">EVENT DETAILS • 活動資訊</span></div>
+      <h1>2026 跨年派對情報</h1>
+
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-label">📅 日期與集合時間</div>
+          <div class="info-value">2026/12/31 6:30</div>
+        </div>
+
+        <!-- 左右並排框開始 -->
+        <div class="info-row-2col">
+          <div class="info-item">
+            <div class="info-label">📍 地點</div>
+            <div class="info-value">雙連（詳細地址待確認後告知）</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">🏆 當天流程／亮點</div>
+            <div class="info-value">
+              <ul>
+                <li>精彩pk遊戲</li>
+                <li>捏黏土比賽</li>
+                <li>倒數煙火</li>
+                <li>微醺真心話時間</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- 左右並排框結束 -->
+
+        <div class="info-item warning">
+          <div class="info-label">⚠️ 注意事項</div>
+          <div class="info-value">
+            <ul>
+              <li>禁止喧嘩</li>
+              <li>禁止發酒瘋不聽話</li>
+              <li>若有過夜打算記得攜帶換洗衣物</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" type="button" onclick="goToPage('page2')">← 上一頁</button>
+        <button class="btn-primary" type="button" onclick="goToPage('page4')">填寫我的決定 →</button>
+      </div>
+    </section>
+
+    <!-- ========== 第四頁：RSVP 與 VIP 通行證生成 ========== -->
+    <section class="page" id="page4">
+      <h1 style="margin: 0 0 6px;">你的決定是？</h1>
+      <p class="rsvp-sub" style="margin: 0 0 12px; line-height: 1.35;">填寫完畢將獲得專屬「2027 VIP 跨年通行證」</p>
+
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label class="form-label" for="guestName" style="margin-bottom: 4px;">你的大名 <span class="req">*</span></label>
+        <input
+          type="text"
+          id="guestName"
+          class="form-input"
+          style="padding: 9px 13px;"
+          placeholder="例如：小美、阿哲..."
+        />
+      </div>
+
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label class="form-label" style="margin-bottom: 4px;">你的跨年選擇 <span class="req">*</span></label>
+        <div class="rsvp-options" id="rsvpOptions" style="gap: 8px;">
+          <div class="rsvp-option" data-value="🔥 準時報到！2026 最後一晚跟你們拼了" style="padding: 10px 14px;">
+            <span class="radio-circle"></span>
+            <span>🔥 準時報到！2026 最後一晚跟你們拼了</span>
+          </div>
+
+          <div class="rsvp-option" id="absentOption" data-value="😢 忍痛缺席" style="padding: 10px 14px;">
+            <span class="radio-circle"></span>
+            <span>😢 忍痛缺席</span>
+          </div>
+        </div>
+
+        <!-- 點選「忍痛缺席」才會跳出的原因欄位 -->
+        <div class="absent-reason-box" id="absentReasonBox" style="margin-top: 8px;">
+          <label class="form-label" for="absentReason" style="margin-bottom: 4px;">請說明缺席原因（必須給個交代 🥺）<span class="req">*</span></label>
+          <input
+            type="text"
+            id="absentReason"
+            class="form-input"
+            style="padding: 9px 13px;"
+            placeholder="例如：要回家陪家人、那天要加班..."
+          />
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label class="form-label" for="guestNote" style="margin-bottom: 4px;">許願飲料 / 食物 或 備註（選填）</label>
+        <textarea
+          id="guestNote"
+          class="form-textarea"
+          style="min-height: 44px; padding: 9px 13px; line-height: 1.4;"
+          placeholder="想喝微醺氣泡酒、不吃牛、或預計 21:00 抵達..."
+        ></textarea>
+      </div>
+
+      <div class="btn-row" style="margin-top: 10px;">
+        <button class="btn-back" type="button" onclick="goToPage('page3')">← 上一頁</button>
+        <button class="btn-primary" type="button" id="submitRsvpBtn">送出我的跨年決定 ✨</button>
+      </div>
+    </section>
+
+    <!-- ========== 第五頁：獨立的 2027 VIP 跨年通行證 ========== -->
+    <section class="page" id="page5">
+      <h1>報名完成！專屬通行證</h1>
+      <p class="rsvp-sub">已為你鎖定 2026 跨年派對席次，請保存下方通行證</p>
+
+      <div class="vip-pass" id="vipPass">
+        <div class="vip-pass-header">
+          <span class="vip-pass-title">🎟️ 2027 VIP 跨年通行證</span>
+          <span class="vip-pass-badge">CONFIRMED</span>
+        </div>
+        <div class="vip-pass-row"><strong>貴賓姓名：</strong><span id="passName"></span></div>
+        <div class="vip-pass-row"><strong>出席狀態：</strong><span id="passChoice"></span></div>
+        <div class="vip-pass-row"><strong>時間地點：</strong>2026/12/31 6:30 • 雙連</div>
+        <div class="vip-pass-row"><strong>許願備註：</strong><span id="passNote"></span></div>
+        <div class="vip-pass-tip">📸 請截圖這張通行證傳給我，完成報名！</div>
+      </div>
+
+      <div class="btn-row" style="margin-top: 18px;">
+        <button class="btn-back" type="button" onclick="goToPage('page4')">← 返回修改資料</button>
+      </div>
+    </section>
+
+    <!-- ========== 第六頁：缺席前的再考慮看看 ========== -->
+    <section class="page" id="page6">
+      <div><span class="tag">WAIT A SECOND • 再給自己一次機會</span></div>
+      <h1>我覺得你需要再考慮看看，現在返回還來得及</h1>
+
+      <div class="story-text">
+        <p>2026 的最後一晚了你真的忍心拋下我們嗎...</p>
+        <p>現在點返回上一頁還來得及改選「準時報到」，我們在這等你 ~~</p>
+      </div>
+
+      <div class="btn-row" style="margin-top: 18px;">
+        <button class="btn-back" type="button" onclick="goToPage('page4')">← 返回上一頁</button>
+        <button class="btn-primary" type="button" id="confirmAbsentBtn">去意已決</button>
+      </div>
+    </section>
+
+    <!-- ========== 第七頁：忍痛缺席專屬頁（真正的缺席登記存根） ========== -->
+    <section class="page" id="page7">
+      <div><span class="tag">MISS YOU • 2026 → 2027</span></div>
+      <h1>太可惜了！跨年少你一個就少一半靈魂 🥺</h1>
+      <p class="rsvp-sub">雖然沒辦法跟你一起倒數，但這筆我們先記著了！</p>
+
+      <div class="vip-pass" id="absentPass">
+        <div class="vip-pass-header">
+          <span class="vip-pass-title">🌙 缺席登記存根</span>
+          <span class="vip-pass-badge">ABSENT</span>
+        </div>
+        <div class="vip-pass-row"><strong>缺席貴賓：</strong><span id="absentName"></span></div>
+        <div class="vip-pass-row"><strong>給的交代：</strong><span id="absentReasonDisplay"></span></div>
+        <div class="vip-pass-row"><strong>心意／宵夜備註：</strong><span id="absentNote"></span></div>
+        <div class="vip-pass-row"><strong>特別條款：</strong>相信你的心與同在，但2027 記得補回來！</div>
+        <div class="vip-pass-tip">📸 截圖這張交出交代，如果突然有空檔也歡迎隨時殺過來！</div>
+      </div>
+
+      <div class="btn-row" style="margin-top: 18px;">
+        <button class="btn-back" type="button" onclick="goToPage('page4')">← 突然想來了，返回修改決定</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyxPvOQQfy8C0JvCd90IaRD4C8dJx6XbJhCEzqMY8G9BD0CGARF_4pLboYkcK-Dp2lttA/exec";
+
+    let selectedRsvp = "";
+    let pendingAbsentData = {
+      name: "",
+      choice: "",
+      reason: "",
+      note: ""
+    };
+
+    function sendToGoogleSheet(payload) {
+      if (!GOOGLE_SHEET_URL || !GOOGLE_SHEET_URL.includes("/macros/s/")) {
+        return;
+      }
+
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      }).catch((err) => {
+        console.error("寫入 Google 試算表失敗：", err);
+      });
+    }
+
+    function goToPage(pageId) {
+      document.querySelectorAll(".page").forEach((page) => {
+        page.classList.remove("active");
+      });
+      const target = document.getElementById(pageId);
+      if (target) {
+        target.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const absentReasonBox = document.getElementById("absentReasonBox");
+    const absentReasonInput = document.getElementById("absentReason");
+
+    document.querySelectorAll("#rsvpOptions .rsvp-option").forEach((option) => {
+      option.addEventListener("click", () => {
+        document.querySelectorAll("#rsvpOptions .rsvp-option").forEach((el) => {
+          el.classList.remove("selected");
+        });
+        option.classList.add("selected");
+        selectedRsvp = option.getAttribute("data-value") || option.textContent.trim();
+
+        if (option.id === "absentOption") {
+          if (absentReasonBox) absentReasonBox.classList.add("show");
+          if (absentReasonInput) absentReasonInput.focus();
+        } else {
+          if (absentReasonBox) absentReasonBox.classList.remove("show");
+        }
+      });
+    });
+
+    document.getElementById("submitRsvpBtn").addEventListener("click", () => {
+      const name = document.getElementById("guestName").value.trim();
+      const note = document.getElementById("guestNote").value.trim();
+      const absentOption = document.getElementById("absentOption");
+      const isAbsent = absentOption ? absentOption.classList.contains("selected") : false;
+      const absentReason = absentReasonInput ? absentReasonInput.value.trim() : "";
+
+      if (!name) {
+        alert("請先輸入你的大名喲！");
+        document.getElementById("guestName").focus();
+        return;
+      }
+
+      if (!selectedRsvp) {
+        alert("請先選擇一個跨年決定喔！");
+        return;
+      }
+
+      if (isAbsent && !absentReason) {
+        alert("想缺席要先說明原因喔！🥺");
+        if (absentReasonInput) absentReasonInput.focus();
+        return;
+      }
+
+      if (isAbsent) {
+        pendingAbsentData = {
+          name,
+          choice: selectedRsvp,
+          reason: absentReason,
+          note: note || "沒留宵夜指令，先幫你留一份空氣"
+        };
+        goToPage("page6");
+      } else {
+        const finalNote = note || "無特別備註";
+        document.getElementById("passName").textContent = name;
+        document.getElementById("passChoice").textContent = selectedRsvp;
+        document.getElementById("passNote").textContent = finalNote;
+
+        sendToGoogleSheet({
+          name,
+          choice: selectedRsvp,
+          reason: "",
+          note: finalNote,
+          status: "準時報到"
+        });
+
+        goToPage("page5");
+      }
+    });
+
+    document.getElementById("confirmAbsentBtn").addEventListener("click", () => {
+      document.getElementById("absentName").textContent = pendingAbsentData.name;
+      document.getElementById("absentReasonDisplay").textContent = pendingAbsentData.reason;
+      document.getElementById("absentNote").textContent = pendingAbsentData.note;
+
+      sendToGoogleSheet({
+        name: pendingAbsentData.name,
+        choice: pendingAbsentData.choice,
+        reason: pendingAbsentData.reason,
+        note: pendingAbsentData.note,
+        status: "確定缺席"
+      });
+
+      goToPage("page7");
+    });
+  </script>
+</body>
+</html>
